@@ -69,6 +69,23 @@
 //! println!("Created ZIP with {} bytes", zip_bytes.len());
 //! # Ok::<(), s_zip::SZipError>(())
 //! ```
+//! ## Cargo optional features
+//!
+//! Feature         | Enables
+//! ----------------|-------------------------
+//! `async`         | Tokio-based `AsyncStreamingZipWriter`, `GenericAsyncZipReader`, `ZipStreamReader`
+//! `encryption`    | AES-256 encryption and ZipCrypto decryption
+//! `zstd-support`  | `async` + Zstd compression for the async API
+//! `legacy-codecs` | Read-only bzip2 / LZMA / XZ decompression
+//! `cloud-s3`      | `cloud::S3ZipReader` and `cloud::S3ZipWriter` (implies `async`)
+//! `cloud-gcs`     | `cloud::GCSZipReader` and `cloud::GCSZipWriter` (implies `async`)
+//! `cloud-azure`   | `cloud::AzureZipReader` and `cloud::AzureZipWriter` (implies `async`)
+//! `cloud-all`     | All cloud providers
+//! `tracing`       | `tracing` trace events
+//! `cli`           | `s-zip` command line tool
+
+// On docs.rs (nightly, `--cfg docsrs`), label feature-gated items automatically
+#![cfg_attr(docsrs, feature(doc_cfg))]
 
 pub mod error;
 pub mod format;

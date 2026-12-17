@@ -10,6 +10,10 @@ keywords = ["zip", "streaming", "compression", "encryption", "archive"]
 categories = ["compression", "encoding", "filesystem"]
 readme = "README.md"
 
+[package.metadata.docs.rs]
+all-features = true
+rustdoc-args = ["--cfg", "docsrs"]
+
 [dependencies]
 flate2 = "1.0"
 crc32fast = "1.4"
